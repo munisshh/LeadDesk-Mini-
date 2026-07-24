@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>LeadDesk Mini — Tell us about your project</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <header class="top-bar">
+    <div class="wrap">
+      <div class="brand"><span class="dot"></span> LeadDesk <span class="brand-tag">/ intake</span></div>
+      <a href="/admin" class="btn-secondary" style="padding:8px 14px;border-radius:6px;font-size:0.85rem;text-decoration:none;">Admin</a>
+    </div>
+  </header>
+
+  <main class="wrap hero">
+    <div>
+      <div class="eyebrow">New project intake</div>
+      <h1>Tell us what you're building.<br />We'll pick it up from here.</h1>
+      <p class="lede">
+        Every submission below lands directly on our team's desk — triaged, tracked,
+        and followed up within one business day. No forms lost in an inbox.
+      </p>
+
+      <div class="signal-strip">
+        <div class="signal-item"><span class="chip new"></span> New</div>
+        <div class="signal-item"><span class="chip contacted"></span> Contacted</div>
+        <div class="signal-item"><span class="chip closed"></span> Closed</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Start a project</h2>
+      <p class="sub">Takes about a minute.</p>
+
+      <% if (submitted) { %>
+        <div class="success-banner">
+          <strong>Got it.</strong> Your project details are on our desk — expect to hear
+          from us within one business day.
+        </div>
+      <% } else { %>
+        <form id="lead-form" method="POST" action="/api/leads" novalidate>
+          <div class="field" data-field="name">
+            <label for="name">Your name</label>
+            <input type="text" id="name" name="name" value="<%= values.name || '' %>" placeholder="Jordan Lee" required minlength="2" maxlength="100" />
+            <div class="error"><%= errors.name || '' %></div>
+          </div>
+
+          <div class="field" data-field="email">
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" value="<%= values.email || '' %>" placeholder="jordan@company.com" required />
+            <div class="error"><%= errors.email || '' %></div>
+          </div>
+
+          <div class="field" data-field="budgetRange">
+            <label for="budgetRange">Budget range</label>
+            <select id="budgetRange" name="budgetRange" required>
+              <option value="" disabled <%= !values.budgetRange ? 'selected' : '' %>>Choose a range</option>
+              <% budgets.forEach(function(b) { %>
+                <option value="<%= b %>" <%= values.budgetRange === b ? 'selected' : '' %>><%= b %></option>
+              <% }) %>
+            </select>
+            <div class="error"><%= errors.budgetRange || '' %></div>
+          </div>
+
+          <div class="field" data-field="message">
+            <label for="message">What are you looking to build?</label>
+            <textarea id="message" name="message" placeholder="A quick summary of the project, timeline, and anything else useful." required minlength="10" maxlength="2000"><%= values.message || '' %></textarea>
+            <div class="error"><%= errors.message || '' %></div>
+          </div>
+
+          <button type="submit" class="btn">Send project details</button>
+        </form>
+      <% } %>
+    </div>
+  </main>
+
+  <footer class="credit">
+    <div class="wrap">
+      Built for <a href="https://digitalheroesco.com" target="_blank" rel="noopener">Digital Heroes Training Task</a>
+    </div>
+  </footer>
+
+  <script src="/landing.js"></script>
+</body>
+</html>
